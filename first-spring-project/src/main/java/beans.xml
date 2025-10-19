@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/context
+						   http://www.springframework.org/schema/context/spring-context.xsd">
+                           
+  <context:annotation-config />
+    <!-- Define a bean for  dependencyinjection using setter -->
+    <bean id="student" class="com.sharath.dependencyinjection.using.setter.Student">
+    	<property name="studentID" value ="59"></property>
+    	<property name="studentName" value ="Sharath"></property>
+    </bean>
+    
+     <bean id="student2" class="com.sharath.dependencyinjection.using.setter.Student">
+    	<property name="studentID" value ="60"></property>
+    	<property name="studentName" value ="Theertha"></property>
+    </bean>
+    
+     <!-- Define a bean for  dependencyinjection using Constructor -->
+    <bean id="studentconstuctor" class="com.sharath.dependencyinjection.using.constructor.Student">
+    	 <constructor-arg name="studentID" value="50" type="int"/>
+    	 <constructor-arg name="studentName" value="Sangeetha" />	 
+    </bean>
+    
+     <!-- Define a bean for dependencyinjection for Objective type --> 
+    <bean id="matCheatObjectValue" class="com.sharath.objective.dependency.injection.MathCheat"></bean>
+    
+     <bean id="objectivestudent" class="com.sharath.objective.dependency.injection.Student">
+     <property name="id" value="100"></property>
+     	<property name="matcheat" ref="matCheatObjectValue"></property>
+     </bean>
+     
+     <bean id="objectiveanotherstudent" class="com.sharath.objective.dependency.injection.AnotherStudent">
+     	<property name="cheat" ref="matCheatObjectValue">
+     	</property>
+     </bean>
+     
+    <!-- Define a bean for dependencyinjection for Objective type for the package loose coupling --> 
+    <bean id ="callertuneserviceobject" class="com.java.loose.coupling.CallerTuneService"></bean>
+    <bean id ="missedcallserviceobject" class="com.java.loose.coupling.MissedCallService"></bean>
+    <bean id ="dataserviceobject" class="com.java.loose.coupling.DataService"></bean>
+    <bean id="airtel" class="com.java.loose.coupling.Airtel">
+    <property name ="service" ref ="missedcallserviceobject"></property>
+    </bean>
+    
+<!-- Define a bean for dependencyinjection for literal type for Labour  -->
+<context:property-placeholder location="labour.properties"/>
+    <bean id ="labourobject" class="com.sharath.literaldepinjection.using.properties.file.Labour">
+    </bean>
+            
+</beans>
